@@ -859,6 +859,40 @@
                 font-size: 8.5pt !important;
                 vertical-align: top !important;
             }
+            #view-print .anlage2-sheet {
+                font-family: Arial, Helvetica, sans-serif !important;
+                color: #000 !important;
+                font-size: 9pt !important;
+                line-height: 1.3 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            #view-print .anlage2-sheet:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            #view-print .anlage2-sheet table.anlage2-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                margin-top: 6px !important;
+                margin-bottom: 10px !important;
+                font-size: 7.5pt !important;
+            }
+            #view-print .anlage2-sheet table.anlage2-table th,
+            #view-print .anlage2-sheet table.anlage2-table td {
+                border: 1px solid #000 !important;
+                padding: 2.5px 4px !important;
+                color: #000 !important;
+                font-size: 7.5pt !important;
+                line-height: 1.2 !important;
+                height: 17px !important;
+            }
+            #view-print .anlage2-sheet table.anlage2-table th {
+                background-color: #ffffff !important;
+                font-weight: 700 !important;
+                vertical-align: middle !important;
+                text-align: center !important;
+            }
         }
     </style>
 </head>
@@ -1458,44 +1492,69 @@
                 <div class="overflow-x-auto rounded-lg border border-slate-200"><table class="w-full text-sm text-left bg-white whitespace-nowrap"><tbody id="azv-table-body" class="divide-y divide-slate-100"></tbody></table></div>
             </div>
 
-            <!-- Subview 2: Mehrarbeit (Anlage 1) -->
+            <!-- Subview 2: Mehrarbeit (Anlage 1 & 2) -->
             <div id="azv-subview-mehrarbeit" class="hidden flex-col gap-5">
                 <!-- Steuerleiste & Schul-Kopfdaten -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col gap-4">
-                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 w-full lg:w-auto flex-grow">
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Monat (V-Stunden)</label>
-                                <select id="ma-month-select" onchange="changeMehrarbeitMonth(this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:border-school-500"></select>
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-between mb-1">
-                                    <label class="block text-[11px] font-bold uppercase text-slate-500">Ausstellungsdatum</label>
-                                    <label class="inline-flex items-center gap-1 text-[10px] font-bold text-school-700 cursor-pointer select-none" title="Passt das Ausstellungsdatum beim Drucken automatisch auf das heutige Datum an">
-                                        <input type="checkbox" id="ma-issue-date-auto" checked onchange="toggleMehrarbeitIssueDateAuto(this.checked)" class="w-3 h-3 rounded text-school-600 focus:ring-school-500">
-                                        <span>Druckdatum</span>
-                                    </label>
-                                </div>
-                                <input type="date" id="ma-issue-date" onchange="updateMehrarbeitIssueDate(this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-school-500">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Ort (Formular)</label>
-                                <input type="text" id="ma-place-input" placeholder="Kahla" onchange="updateSchoolConfigField('placeName', this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-school-500">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Schulleiter/in (optional)</label>
-                                <input type="text" id="ma-principal-input" placeholder="z.B. Frau ..." onchange="updateSchoolConfigField('principalName', this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-school-500">
-                            </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col gap-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1 whitespace-nowrap">Monat (V-Stunden)</label>
+                            <select id="ma-month-select" onchange="changeMehrarbeitMonth(this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:border-school-500"></select>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0 w-full lg:w-auto justify-end">
-                            <button type="button" onclick="releaseAllMehrarbeitForMonth()" class="bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2.5 rounded-lg font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer" title="Alle Bögen dieses Monats im Kollegenzugang freigeben">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 whitespace-nowrap">Ausstellungsdatum</label>
+                                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-school-700 cursor-pointer select-none whitespace-nowrap" title="Passt das Ausstellungsdatum beim Drucken automatisch auf das heutige Datum an">
+                                    <input type="checkbox" id="ma-issue-date-auto" checked onchange="toggleMehrarbeitIssueDateAuto(this.checked)" class="w-3 h-3 rounded text-school-600 focus:ring-school-500">
+                                    <span>Druckdatum</span>
+                                </label>
+                            </div>
+                            <input type="date" id="ma-issue-date" onchange="updateMehrarbeitIssueDate(this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-school-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1 whitespace-nowrap">Ort (Formular)</label>
+                            <input type="text" id="ma-place-input" placeholder="Kahla" onchange="updateSchoolConfigField('placeName', this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-school-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1 whitespace-nowrap">Schulleiter/in (optional)</label>
+                            <input type="text" id="ma-principal-input" placeholder="z.B. Frau ..." onchange="updateSchoolConfigField('principalName', this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-school-500">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
+                        <button type="button" onclick="toggleSchulamtConfigBox()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold shadow-2xs transition flex items-center gap-1.5 cursor-pointer">
+                            <span>Schulamt-Adresse (Anlage 2)</span>
+                            <span id="ma-schulamt-chevron" class="text-slate-400">▸</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="releaseAllMehrarbeitForMonth()" class="bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2 rounded-lg font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer" title="Alle Bögen dieses Monats im Kollegenzugang freigeben">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                 <span>Alle im Monat freigeben</span>
                             </button>
-                            <button type="button" onclick="printMehrarbeitBatch()" class="bg-school-600 hover:bg-school-700 text-white px-4 py-2.5 rounded-lg font-bold text-xs shadow transition flex items-center gap-2 cursor-pointer">
+                            <button type="button" onclick="printMehrarbeitBatch()" class="bg-school-600 hover:bg-school-700 text-white px-3.5 py-2 rounded-lg font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-                                <span>Sammeldruck: Alle im Monat (PDF)</span>
+                                <span>Sammeldruck: Anlage 1 (PDF)</span>
                             </button>
+                            <button type="button" onclick="printMehrarbeitAnlage2Batch()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-lg font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                                <span>Sammeldruck: Anlage 2 (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Einklappbare Schulamts-Adresse für Anlage 2 -->
+                    <div id="ma-schulamt-config-box" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3 bg-white border border-slate-200 rounded-lg p-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Staatliches Schulamt</label>
+                            <input type="text" id="ma-authority-name" onchange="updateSchoolConfigField('schoolAuthorityName', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-school-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Arbeitsbereich</label>
+                            <input type="text" id="ma-authority-dept" onchange="updateSchoolConfigField('schoolAuthorityDept', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-school-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Anschrift</label>
+                            <input type="text" id="ma-authority-address" onchange="updateSchoolConfigField('schoolAuthorityAddress', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-school-500">
                         </div>
                     </div>
 
@@ -2594,7 +2653,10 @@
             schoolName: "Staatliche Regelschule Heimbürgeschule Kahla",
             principalName: "",
             placeName: "Kahla",
-            principalSignatureDataUrl: ""
+            principalSignatureDataUrl: "",
+            schoolAuthorityName: "Staatliches Schulamt Ostthüringen",
+            schoolAuthorityDept: "Arbeitsbereich 1",
+            schoolAuthorityAddress: "Hermann-Drechsler-Straße 1, 07548 Gera"
         };
 
         let appData = { schoolYear: "", lastRealYear: "", currentMonth: new Date().getMonth() + 1, teachers: [], years: {}, schoolConfig: { ...DEFAULT_SCHOOL_CONFIG }, lastModified: 0 };
@@ -2673,7 +2735,10 @@
                 schoolName: (cfg.schoolName !== undefined && String(cfg.schoolName).trim() !== '') ? String(cfg.schoolName) : DEFAULT_SCHOOL_CONFIG.schoolName,
                 principalName: cfg.principalName !== undefined ? String(cfg.principalName) : DEFAULT_SCHOOL_CONFIG.principalName,
                 placeName: (cfg.placeName !== undefined && String(cfg.placeName).trim() !== '') ? String(cfg.placeName) : DEFAULT_SCHOOL_CONFIG.placeName,
-                principalSignatureDataUrl: typeof cfg.principalSignatureDataUrl === 'string' ? cfg.principalSignatureDataUrl : ""
+                principalSignatureDataUrl: typeof cfg.principalSignatureDataUrl === 'string' ? cfg.principalSignatureDataUrl : "",
+                schoolAuthorityName: (cfg.schoolAuthorityName !== undefined && String(cfg.schoolAuthorityName).trim() !== '') ? String(cfg.schoolAuthorityName) : DEFAULT_SCHOOL_CONFIG.schoolAuthorityName,
+                schoolAuthorityDept: (cfg.schoolAuthorityDept !== undefined && String(cfg.schoolAuthorityDept).trim() !== '') ? String(cfg.schoolAuthorityDept) : DEFAULT_SCHOOL_CONFIG.schoolAuthorityDept,
+                schoolAuthorityAddress: (cfg.schoolAuthorityAddress !== undefined && String(cfg.schoolAuthorityAddress).trim() !== '') ? String(cfg.schoolAuthorityAddress) : DEFAULT_SCHOOL_CONFIG.schoolAuthorityAddress
             };
         }
 
@@ -9091,11 +9156,15 @@ function removeEpAbminderung(idx) {
                     className: String(d.className || ''),
                     subject: String(d.subject || ''),
                     hours: Math.max(1, parseInt(d.hours) || 1),
-                    spf: d.spf !== undefined && d.spf !== null ? String(d.spf) : ''
+                    spf: d.spf !== undefined && d.spf !== null ? String(d.spf) : '',
+                    compMode: d.compMode || 'default',
+                    compDate: d.compDate || '',
+                    compUHours: parseInt(d.compUHours) || 0,
+                    compSpfHours: d.compSpfHours !== undefined && d.compSpfHours !== null ? String(d.compSpfHours) : ''
                 }));
             }
             const h = Math.max(1, parseInt(entry.h) || 1);
-            return [{ className: '', subject: '', hours: h, spf: '' }];
+            return [{ className: '', subject: '', hours: h, spf: '', compMode: 'default', compDate: '', compUHours: 0, compSpfHours: '' }];
         }
 
         function getMehrarbeitMonthRows(tId, month, yStr = appData.schoolYear) {
@@ -9125,7 +9194,11 @@ function removeEpAbminderung(idx) {
                         className: det.className,
                         subject: det.subject,
                         hours: det.hours,
-                        spf: det.spf
+                        spf: det.spf,
+                        compMode: det.compMode,
+                        compDate: det.compDate,
+                        compUHours: det.compUHours,
+                        compSpfHours: det.compSpfHours
                     });
                 });
             }
@@ -9183,7 +9256,12 @@ function removeEpAbminderung(idx) {
                 printedAt: raw.printedAt || '',
                 handedOutDate: raw.handedOutDate || '',
                 releasedToPortal: !!raw.releasedToPortal,
-                releasedAt: raw.releasedAt || ''
+                releasedAt: raw.releasedAt || '',
+                a2Mode: raw.a2Mode || 'verguetung', // 'verguetung' (Standard) | 'dienstbefreiung' | 'mixed'
+                a2CompDate: raw.a2CompDate || '',
+                a2PrognosisFullPlan: raw.a2PrognosisFullPlan !== undefined ? raw.a2PrognosisFullPlan : null,
+                a2PrognosisCustomText: raw.a2PrognosisCustomText || '',
+                a2PrintedAt: raw.a2PrintedAt || ''
             };
         }
 
@@ -9202,6 +9280,165 @@ function removeEpAbminderung(idx) {
                 releasedAt: cur.releasedAt || ''
             };
             saveToLocal();
+        }
+
+        function toggleSchulamtConfigBox() {
+            const box = document.getElementById('ma-schulamt-config-box');
+            const chev = document.getElementById('ma-schulamt-chevron');
+            if (!box) return;
+            const willShow = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !willShow);
+            if (chev) chev.textContent = willShow ? '▾' : '▸';
+        }
+
+        function parseDecimalHours(val) {
+            if (val === undefined || val === null || String(val).trim() === '') return 0;
+            const n = parseFloat(String(val).trim().replace(',', '.'));
+            return isNaN(n) ? 0 : Math.max(0, n);
+        }
+
+        function formatDecimalHours(num) {
+            if (!num || num <= 0) return '';
+            const rounded = Math.round(num * 100) / 100;
+            return String(rounded).replace('.', ',');
+        }
+
+        function getTeacherPrognosisFromEp(tId, month, yStr = appData.schoolYear) {
+            const y = getYearForMonth(month, yStr);
+            const refDate = new Date(y, month - 1, 15);
+            const period = getTeacherActiveEpPeriod(refDate, yStr);
+            if (!period) return { hasPlan: false, isFull: false, verplant: 0, pflicht: 0 };
+            const epData = getYearEpData(yStr);
+            const plan = epData.plans?.[period.id]?.[tId];
+            if (!plan) return { hasPlan: false, isFull: false, verplant: 0, pflicht: 0 };
+            const calc = calculateTeacherEp(plan);
+            return {
+                hasPlan: true,
+                isFull: calc.verplantTotal >= calc.pflichtstunden,
+                verplant: calc.verplantTotal,
+                pflicht: calc.pflichtstunden
+            };
+        }
+
+        function getEffectivePrognosisFullPlan(wf, tId, month, yStr = appData.schoolYear) {
+            if (wf && wf.a2PrognosisFullPlan !== null && wf.a2PrognosisFullPlan !== undefined) {
+                return !!wf.a2PrognosisFullPlan;
+            }
+            return getTeacherPrognosisFromEp(tId, month, yStr).isFull;
+        }
+
+        function computeAnlage2Data(item, month, yStr = appData.schoolYear) {
+            const wf = item.workflow || getMehrarbeitWorkflow(month, item.teacher.id, yStr);
+            const mode = wf.a2Mode || 'verguetung';
+            let totalGeleistetU = 0;
+            let totalGeleistetSpf = 0;
+            let totalCompU = 0;
+            let totalCompSpf = 0;
+            let totalFinU = 0;
+            let totalFinSpf = 0;
+
+            const rows = item.rows.map(r => {
+                const gelU = r.hours;
+                const gelSpfNum = parseDecimalHours(r.spf);
+                let compDateDe = '';
+                let compU = 0;
+                let compSpfNum = 0;
+                let finU = 0;
+                let finSpfNum = 0;
+
+                if (mode === 'dienstbefreiung') {
+                    compDateDe = wf.a2CompDate ? formatIsoDateToDe(wf.a2CompDate) : '';
+                    compU = gelU;
+                    compSpfNum = gelSpfNum;
+                    finU = 0;
+                    finSpfNum = 0;
+                } else if (mode === 'mixed' && r.compMode === 'dienstbefreiung') {
+                    compDateDe = r.compDate ? formatIsoDateToDe(r.compDate) : '';
+                    const requestedCompU = parseInt(r.compUHours) || 0;
+                    compU = requestedCompU > 0 ? Math.min(gelU, requestedCompU) : gelU;
+                    finU = Math.max(0, gelU - compU);
+                    const reqCompSpf = parseDecimalHours(r.compSpfHours);
+                    compSpfNum = reqCompSpf > 0 ? Math.min(gelSpfNum, reqCompSpf) : (finU === 0 ? gelSpfNum : 0);
+                    finSpfNum = Math.max(0, gelSpfNum - compSpfNum);
+                } else {
+                    // Standard: finanzielle Abgeltung
+                    finU = gelU;
+                    finSpfNum = gelSpfNum;
+                }
+
+                totalGeleistetU += gelU;
+                totalGeleistetSpf += gelSpfNum;
+                totalCompU += compU;
+                totalCompSpf += compSpfNum;
+                totalFinU += finU;
+                totalFinSpf += finSpfNum;
+
+                return {
+                    ...r,
+                    gelU,
+                    gelSpfStr: formatDecimalHours(gelSpfNum),
+                    compDateDe,
+                    compU,
+                    compSpfStr: formatDecimalHours(compSpfNum),
+                    finU,
+                    finSpfStr: formatDecimalHours(finSpfNum)
+                };
+            });
+
+            return {
+                mode,
+                rows,
+                totalGeleistetU,
+                totalGeleistetSpfStr: formatDecimalHours(totalGeleistetSpf),
+                totalCompU,
+                totalCompSpfStr: formatDecimalHours(totalCompSpf),
+                totalFinU,
+                totalFinSpfStr: formatDecimalHours(totalFinSpf)
+            };
+        }
+
+        function setMehrarbeitA2Mode(tId, mode) {
+            if (!maSelectedMonth) maSelectedMonth = appData.currentMonth || 8;
+            const yd = getYearData(appData.schoolYear);
+            if (!yd.mehrarbeitWorkflow) yd.mehrarbeitWorkflow = {};
+            const key = `${maSelectedMonth}_${tId}`;
+            const cur = yd.mehrarbeitWorkflow[key] || {};
+            yd.mehrarbeitWorkflow[key] = { ...cur, a2Mode: mode };
+            saveToLocal();
+            renderMehrarbeitSubView();
+        }
+
+        function setMehrarbeitA2Field(tId, field, value) {
+            if (!maSelectedMonth) maSelectedMonth = appData.currentMonth || 8;
+            const yd = getYearData(appData.schoolYear);
+            if (!yd.mehrarbeitWorkflow) yd.mehrarbeitWorkflow = {};
+            const key = `${maSelectedMonth}_${tId}`;
+            const cur = yd.mehrarbeitWorkflow[key] || {};
+            yd.mehrarbeitWorkflow[key] = { ...cur, [field]: value };
+            saveToLocal();
+            renderMehrarbeitSubView();
+        }
+
+        function resetMehrarbeitPrognosisAuto(tId) {
+            setMehrarbeitA2Field(tId, 'a2PrognosisFullPlan', null);
+        }
+
+        function updateMehrarbeitRowComp(tId, month, day, detIdx, field, value) {
+            const entry = ensureEntryDetailsArray(tId, month, day);
+            if (!entry || !entry.details[detIdx]) return;
+            const row = entry.details[detIdx];
+            if (field === 'compMode') {
+                row.compMode = value;
+                if (value === 'dienstbefreiung' && (!row.compUHours || row.compUHours <= 0)) {
+                    row.compUHours = row.hours;
+                }
+            } else if (field === 'compUHours') {
+                row.compUHours = Math.min(row.hours, Math.max(0, parseInt(value) || 0));
+            } else {
+                row[field] = String(value || '').trim();
+            }
+            saveToLocal();
+            renderMehrarbeitSubView();
         }
 
         function toggleMehrarbeitPortalRelease(tId) {
@@ -9397,6 +9634,12 @@ function removeEpAbminderung(idx) {
             if (placeInput) placeInput.value = cfg.placeName || 'Kahla';
             const prinInput = document.getElementById('ma-principal-input');
             if (prinInput) prinInput.value = cfg.principalName || '';
+            const authNameInput = document.getElementById('ma-authority-name');
+            if (authNameInput) authNameInput.value = cfg.schoolAuthorityName || DEFAULT_SCHOOL_CONFIG.schoolAuthorityName;
+            const authDeptInput = document.getElementById('ma-authority-dept');
+            if (authDeptInput) authDeptInput.value = cfg.schoolAuthorityDept || DEFAULT_SCHOOL_CONFIG.schoolAuthorityDept;
+            const authAddrInput = document.getElementById('ma-authority-address');
+            if (authAddrInput) authAddrInput.value = cfg.schoolAuthorityAddress || DEFAULT_SCHOOL_CONFIG.schoolAuthorityAddress;
             if (maIssueDateAuto) maIssueDateIso = getTodayIsoLocal();
             const issueInput = document.getElementById('ma-issue-date');
             if (issueInput) issueInput.value = maIssueDateIso;
@@ -9439,6 +9682,12 @@ function removeEpAbminderung(idx) {
                         const releasePill = wf.releasedToPortal
                             ? `<span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-black ml-1">Im Portal</span>`
                             : '';
+                        const a2Summary = computeAnlage2Data(item, maSelectedMonth, appData.schoolYear);
+                        const a2Pill = a2Summary.mode === 'dienstbefreiung'
+                            ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">A2: Dienstbefreiung</span>`
+                            : (a2Summary.mode === 'mixed'
+                                ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">A2: ${a2Summary.totalFinU}h Ausz.</span>`
+                                : `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">A2: Auszahlung</span>`);
                         const empLabel = `${(t.employmentType || 'beamte') === 'tarif' ? 'Tarif' : 'Beamte/r'} • ${(t.employmentScope || 'vollzeit') === 'teilzeit' ? 'TZ' : 'VZ'}`;
                         listHtml += `
                             <div onclick="selectMehrarbeitTeacher('${t.id}')" class="p-3 rounded-xl border transition cursor-pointer ${isSel ? 'bg-school-50 border-school-400 shadow-xs' : 'bg-white border-slate-200 hover:border-school-300'}">
@@ -9452,10 +9701,11 @@ function removeEpAbminderung(idx) {
                                         <div class="flex items-center justify-end mt-0.5">${statusPill}${releasePill}</div>
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100">
-                                    ${compPill}
-                                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-100">
+                                    <div class="flex flex-wrap items-center gap-1.5">${compPill} ${a2Pill}</div>
+                                    <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
                                         <button type="button" onclick="printMehrarbeitAnlage1(['${t.id}'])" class="px-2 py-1 rounded bg-school-600 hover:bg-school-700 text-white text-[11px] font-bold transition cursor-pointer" title="Anlage 1 drucken">Anlage 1</button>
+                                        <button type="button" onclick="printMehrarbeitAnlage2(['${t.id}'])" class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition cursor-pointer" title="Anlage 2 drucken">Anlage 2</button>
                                     </div>
                                 </div>
                             </div>
@@ -9478,25 +9728,48 @@ function removeEpAbminderung(idx) {
             }
             const t = item.teacher;
             const wf = item.workflow;
+            const a2Mode = wf.a2Mode || 'verguetung';
+            const isMixed = a2Mode === 'mixed';
+            const a2Data = computeAnlage2Data(item, maSelectedMonth, appData.schoolYear);
+            const epProg = getTeacherPrognosisFromEp(t.id, maSelectedMonth, appData.schoolYear);
+            const effectiveProgFull = getEffectivePrognosisFullPlan(wf, t.id, maSelectedMonth, appData.schoolYear);
+            const isManualProg = wf.a2PrognosisFullPlan !== null && wf.a2PrognosisFullPlan !== undefined;
             const missingFirstName = !String(t.firstName || '').trim();
             let rowsHtml = '';
             item.rows.forEach(r => {
+                const isRowFree = r.compMode === 'dienstbefreiung';
                 rowsHtml += `
                     <tr class="bg-white hover:bg-slate-50 transition">
                         <td class="p-2 text-xs font-semibold text-slate-600">${r.weekday}</td>
                         <td class="p-2 text-xs font-bold text-slate-800 whitespace-nowrap">${r.dateDe}</td>
                         <td class="p-1.5">
-                            <input type="text" value="${escapeHtml(r.className)}" placeholder="z.B. 7a" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'className', this.value)" class="w-full min-w-[75px] border border-slate-200 rounded px-2 py-1 text-xs font-bold text-slate-800 outline-none focus:border-school-500">
+                            <input type="text" value="${escapeHtml(r.className)}" placeholder="z.B. 7a" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'className', this.value)" class="w-full min-w-[70px] border border-slate-200 rounded px-2 py-1 text-xs font-bold text-slate-800 outline-none focus:border-school-500">
                         </td>
                         <td class="p-1.5">
-                            <input type="text" value="${escapeHtml(r.subject)}" placeholder="z.B. Ma" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'subject', this.value)" class="w-full min-w-[75px] border border-slate-200 rounded px-2 py-1 text-xs font-bold text-slate-800 outline-none focus:border-school-500">
+                            <input type="text" value="${escapeHtml(r.subject)}" placeholder="z.B. Ma" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'subject', this.value)" class="w-full min-w-[70px] border border-slate-200 rounded px-2 py-1 text-xs font-bold text-slate-800 outline-none focus:border-school-500">
                         </td>
-                        <td class="p-1.5 text-center w-20">
-                            <input type="number" min="1" max="10" value="${r.hours}" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'hours', this.value)" class="w-16 text-center border border-slate-200 rounded px-1.5 py-1 text-xs font-black text-blue-700 outline-none focus:border-school-500">
+                        <td class="p-1.5 text-center w-16">
+                            <input type="number" min="1" max="10" value="${r.hours}" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'hours', this.value)" class="w-14 text-center border border-slate-200 rounded px-1 py-1 text-xs font-black text-blue-700 outline-none focus:border-school-500">
                         </td>
-                        <td class="p-1.5 text-center w-20">
-                            <input type="text" value="${escapeHtml(r.spf)}" placeholder="–" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'spf', this.value)" class="w-16 text-center border border-slate-200 rounded px-1.5 py-1 text-xs text-slate-700 outline-none focus:border-school-500">
+                        <td class="p-1.5 text-center w-16">
+                            <input type="text" value="${escapeHtml(r.spf)}" placeholder="–" onchange="updateMehrarbeitRowField('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'spf', this.value)" class="w-14 text-center border border-slate-200 rounded px-1 py-1 text-xs text-slate-700 outline-none focus:border-school-500">
                         </td>
+                        ${isMixed ? `
+                        <td class="p-1.5">
+                            <select onchange="updateMehrarbeitRowComp('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'compMode', this.value)" class="border border-slate-200 rounded px-1.5 py-1 text-[11px] font-bold bg-slate-50 text-slate-700 outline-none focus:border-indigo-500">
+                                <option value="verguetung" ${!isRowFree ? 'selected' : ''}>Auszahlung</option>
+                                <option value="dienstbefreiung" ${isRowFree ? 'selected' : ''}>Dienstbefreiung</option>
+                            </select>
+                        </td>
+                        <td class="p-1.5">
+                            ${isRowFree ? `
+                                <div class="flex items-center gap-1">
+                                    <input type="date" value="${escapeHtml(r.compDate || '')}" onchange="updateMehrarbeitRowComp('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'compDate', this.value)" class="border border-slate-200 rounded px-1.5 py-1 text-[11px] font-semibold outline-none focus:border-indigo-500">
+                                    <input type="number" min="1" max="${r.hours}" value="${r.compUHours > 0 ? r.compUHours : r.hours}" onchange="updateMehrarbeitRowComp('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex}, 'compUHours', this.value)" class="w-11 text-center border border-slate-200 rounded px-1 py-1 text-[11px] font-bold outline-none focus:border-indigo-500" title="Dienstbefreiung in U-Std.">
+                                </div>
+                            ` : `<span class="text-[11px] text-slate-400 italic">→ Schulamt</span>`}
+                        </td>
+                        ` : ''}
                         <td class="p-1.5 text-right whitespace-nowrap">
                             ${r.hours > 1 ? `<button type="button" onclick="splitMehrarbeitDayRow('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex})" class="px-2 py-1 rounded bg-school-50 hover:bg-school-100 text-school-700 text-[11px] font-bold border border-school-200 transition" title="Stunden auf zwei Klassen/Fächer aufteilen">+ Aufteilen</button>` : ''}
                             ${r.totalDetailsOnDay > 1 ? `<button type="button" onclick="removeMehrarbeitDayRow('${t.id}', ${maSelectedMonth}, ${r.day}, ${r.detailIndex})" class="ml-1 px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold border border-rose-200 transition" title="Teilzeile entfernen">&times;</button>` : ''}
@@ -9505,10 +9778,14 @@ function removeEpAbminderung(idx) {
                 `;
             });
 
+            const epBadgeText = epProg.hasPlan
+                ? `Auto: Einsatzplanung (${epProg.verplant}/${epProg.pflicht} h)`
+                : `Kein Einsatzplan hinterlegt`;
+
             editorEl.innerHTML = `
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 pb-3 border-b border-slate-200">
                     <div>
-                        <div class="text-xs font-bold uppercase tracking-wider text-school-700">Anlage 1 – Genehmigung von geleisteter Mehrarbeit</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-school-700">Anlage 1 &amp; Anlage 2 – Mehrarbeit</div>
                         <h3 class="text-lg font-black text-slate-800">${escapeHtml(formatTeacherFullNameForForm(t))}</h3>
                         <div class="text-xs text-slate-500">${monthNames[maSelectedMonth]} ${selYear} • Summe: <b>${item.totalHours} Unterrichtsstunden</b></div>
                     </div>
@@ -9521,6 +9798,9 @@ function removeEpAbminderung(idx) {
                         </button>
                         <button type="button" onclick="printMehrarbeitAnlage1(['${t.id}'])" class="px-3.5 py-2 rounded-lg bg-school-600 hover:bg-school-700 text-white text-xs font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
                             ${uiIcon('printer', 'w-3.5 h-3.5')} <span>Anlage 1 drucken (PDF)</span>
+                        </button>
+                        <button type="button" onclick="printMehrarbeitAnlage2(['${t.id}'])" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition flex items-center gap-1.5 cursor-pointer">
+                            ${uiIcon('printer', 'w-3.5 h-3.5')} <span>Anlage 2 drucken (PDF)</span>
                         </button>
                     </div>
                 </div>
@@ -9535,11 +9815,57 @@ function removeEpAbminderung(idx) {
                                 <th class="p-2">Fach</th>
                                 <th class="p-2 text-center">U-Std.</th>
                                 <th class="p-2 text-center">SPF</th>
+                                ${isMixed ? `<th class="p-2">Ausgleich</th><th class="p-2">Befreiung am / Std.</th>` : ''}
                                 <th class="p-2 text-right">Aktion</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
                     </table>
+                </div>
+
+                <!-- Integrierte Verarbeitung für Anlage 2 (Nachweisbogen) -->
+                <div class="mt-4 bg-white border border-indigo-200 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Nachweisbogen (Anlage 2) – Abgeltung &amp; Prognose</div>
+                            <div class="text-xs text-slate-500 mt-0.5">
+                                Geleistet: <b>${a2Data.totalGeleistetU} U-Std.</b> •
+                                Dienstbefreiung: <b>${a2Data.totalCompU} U-Std.</b> •
+                                Antrag ans Schulamt: <b class="text-indigo-700">${a2Data.totalFinU} Mehrarbeitsstunden</b>
+                            </div>
+                        </div>
+                        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-[11px] font-bold">
+                            <button type="button" onclick="setMehrarbeitA2Mode('${t.id}', 'verguetung')" class="px-2.5 py-1.5 rounded-md transition cursor-pointer ${a2Mode === 'verguetung' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">Finanzielle Abgeltung</button>
+                            <button type="button" onclick="setMehrarbeitA2Mode('${t.id}', 'dienstbefreiung')" class="px-2.5 py-1.5 rounded-md transition cursor-pointer ${a2Mode === 'dienstbefreiung' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">Dienstbefreiung</button>
+                            <button type="button" onclick="setMehrarbeitA2Mode('${t.id}', 'mixed')" class="px-2.5 py-1.5 rounded-md transition cursor-pointer ${a2Mode === 'mixed' ? 'bg-amber-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">Einzeln je Zeile</button>
+                        </div>
+                    </div>
+
+                    ${a2Mode === 'dienstbefreiung' ? `
+                        <div class="flex flex-wrap items-center gap-3 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-xs">
+                            <span class="font-bold text-emerald-900">Dienstbefreiung gewährt / vorgesehen am:</span>
+                            <input type="date" value="${escapeHtml(wf.a2CompDate || '')}" onchange="setMehrarbeitA2Field('${t.id}', 'a2CompDate', this.value)" class="bg-white border border-emerald-300 rounded px-2.5 py-1 font-semibold text-slate-800 outline-none focus:border-emerald-600">
+                            <span class="text-[11px] text-emerald-800">(Alle ${a2Data.totalGeleistetU} Std. gelten als durch Freizeit ausgeglichen)</span>
+                        </div>
+                    ` : ''}
+
+                    <div class="border-t border-slate-100 pt-3 space-y-2 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-slate-700">Prognoseentscheidung (Anlage 2):</span>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${epProg.hasPlan ? (epProg.isFull ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800') : 'bg-slate-100 text-slate-500'}">${epBadgeText}</span>
+                                ${isManualProg ? `<button type="button" onclick="resetMehrarbeitPrognosisAuto('${t.id}')" class="text-[10px] font-bold text-school-600 underline cursor-pointer">Auto übernehmen</button>` : ''}
+                            </div>
+                        </div>
+                        <label class="flex items-start gap-2 cursor-pointer select-none text-slate-700">
+                            <input type="checkbox" ${effectiveProgFull ? 'checked' : ''} onchange="setMehrarbeitA2Field('${t.id}', 'a2PrognosisFullPlan', this.checked)" class="mt-0.5 w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500">
+                            <span>die Lehrkraft derzeit in Höhe der von ihr zu leistenden Pflichtstunden vollständig verplant ist und derzeit kein Ausfall der geplanten Pflichtstunden zu erwarten ist.</span>
+                        </label>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Weiterer / abweichender Grund (optionales Freitextfeld auf Anlage 2):</label>
+                            <input type="text" value="${escapeHtml(wf.a2PrognosisCustomText || '')}" placeholder="z.B. Fachlehrermangel / längerfristige Erkrankung ..." onchange="setMehrarbeitA2Field('${t.id}', 'a2PrognosisCustomText', this.value)" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
                 </div>
                 <p class="text-[11px] text-slate-500 mt-3">Änderungen an Klasse, Fach, U-Std. oder SPF werden automatisch am jeweiligen Tag in der Monatsansicht gespeichert.</p>
             `;
@@ -9786,6 +10112,204 @@ function removeEpAbminderung(idx) {
                 return;
             }
             printMehrarbeitAnlage1(items.map(i => i.teacher.id));
+        }
+
+        function buildAnlage2SheetHtml(item, cfg, issueDateDe, month, yStr, options = {}) {
+            const t = item.teacher;
+            const wf = item.workflow || getMehrarbeitWorkflow(month, t.id, yStr);
+            const a2Data = computeAnlage2Data(item, month, yStr);
+            const calYear = getYearForMonth(month, yStr);
+            const monthStr = String(month).padStart(2, '0');
+
+            const isBeamte = (t.employmentType || 'beamte') !== 'tarif';
+            const isTarif = (t.employmentType || 'beamte') === 'tarif';
+            const isTeilzeit = (t.employmentScope || 'vollzeit') === 'teilzeit';
+            const isVollzeit = (t.employmentScope || 'vollzeit') !== 'teilzeit';
+
+            const lastName = escapeHtml(String(t.name || '').trim());
+            const firstName = escapeHtml(String(t.firstName || '').trim());
+            const place = escapeHtml(cfg.placeName || 'Kahla');
+            const principal = String(cfg.principalName || '').trim();
+            const showSig = options.includeSignature === true && !!cfg.principalSignatureDataUrl;
+            const sigImageHtml = showSig
+                ? `<img src="${cfg.principalSignatureDataUrl}" alt="Unterschrift Schulleitung" style="max-height: 40px; max-width: 200px; object-fit: contain; display: block; margin-bottom: -10px;">`
+                : '';
+
+            const progFull = getEffectivePrognosisFullPlan(wf, t.id, month, yStr);
+            const customReason = String(wf.a2PrognosisCustomText || '').trim();
+            const hasCustomReason = customReason !== '';
+
+            const totalRows = Math.max(5, a2Data.rows.length);
+            let bodyRowsHtml = '';
+            for (let i = 0; i < totalRows; i++) {
+                const r = a2Data.rows[i];
+                if (r) {
+                    bodyRowsHtml += `
+                        <tr>
+                            <td>${escapeHtml(r.dateDe)}</td>
+                            <td>${escapeHtml(r.className)}</td>
+                            <td>${escapeHtml(r.subject)}</td>
+                            <td class="print-num">${r.gelU}</td>
+                            <td class="print-num">${r.gelSpfStr ? escapeHtml(r.gelSpfStr) : '&nbsp;'}</td>
+                            <td>${r.compDateDe ? escapeHtml(r.compDateDe) : '&nbsp;'}</td>
+                            <td class="print-num">${r.compU > 0 ? r.compU : '&nbsp;'}</td>
+                            <td class="print-num">${r.compSpfStr ? escapeHtml(r.compSpfStr) : '&nbsp;'}</td>
+                            <td>&nbsp;</td>
+                            <td class="print-num">${r.finU > 0 ? r.finU : '&nbsp;'}</td>
+                            <td class="print-num">${r.finSpfStr ? escapeHtml(r.finSpfStr) : '&nbsp;'}</td>
+                        </tr>
+                    `;
+                } else {
+                    bodyRowsHtml += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
+                }
+            }
+
+            return `
+                <div class="anlage2-sheet">
+                    <div style="text-align: right; font-weight: 700; font-size: 9.5pt; margin-bottom: 4px;">Anlage 2</div>
+                    <div style="font-weight: 700; font-size: 11pt; margin-bottom: 10px;">Nachweisbogen Mehrarbeit (Stand 2019)</div>
+
+                    <div style="margin-bottom: 8px;">
+                        <span>für die/den Bedienstete/n&nbsp;&nbsp;</span>
+                        <span style="display: inline-block; min-width: 150px; border-bottom: 0.75pt solid #000; padding: 0 4px;">${lastName || '&nbsp;'}</span>
+                        <span>&nbsp;,&nbsp;</span>
+                        <span style="display: inline-block; min-width: 150px; border-bottom: 0.75pt solid #000; padding: 0 4px;">${firstName || '&nbsp;'}</span>
+                        <div style="font-size: 7.5pt; color: #333; padding-left: 155px; margin-top: 1px;">
+                            <span style="display: inline-block; min-width: 162px;">Name</span>
+                            <span>, Vorname</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 4px;">
+                        <span style="display: inline-block; min-width: 160px;">${isBeamte ? '&#9745;' : '&#9744;'} Beamte/r<sup>1</sup></span>
+                        <span>${isTarif ? '&#9745;' : '&#9744;'} Tarifbeschäftigte/r<sup>1</sup></span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <span style="display: inline-block; min-width: 160px;">${isTeilzeit ? '&#9745;' : '&#9744;'} teilzeitbeschäftigt<sup>1</sup></span>
+                        <span>${isVollzeit ? '&#9745;' : '&#9744;'} vollzeitbeschäftigt<sup>1</sup></span>
+                    </div>
+
+                    <div style="margin-bottom: 6px;">
+                        Vorgenannte/r Bedienstete/r hat im Monat
+                        <span style="display: inline-block; min-width: 34px; text-align: center; border-bottom: 0.75pt solid #000; font-weight: 700;">${monthStr}</span> /
+                        <span style="display: inline-block; min-width: 48px; text-align: center; border-bottom: 0.75pt solid #000; font-weight: 700;">${calYear}</span>
+                        wie folgt Mehrarbeit geleistet:
+                    </div>
+
+                    <table class="anlage2-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" style="width: 10%;">Datum</th>
+                                <th rowspan="2" style="width: 8%;">Klasse<br>/<br>Kurs</th>
+                                <th rowspan="2" style="width: 7%;">Fach</th>
+                                <th colspan="2" style="width: 17%;">geleistete Mehrarbeit in</th>
+                                <th colspan="3" style="width: 26%;">vorgesehene/gewährte Dienstbefreiung</th>
+                                <th rowspan="2" style="width: 14%;">Unterschrift<br>Lehrkraft</th>
+                                <th colspan="2" style="width: 18%;">finanziell abzugeltende Mehrarbeit in</th>
+                            </tr>
+                            <tr>
+                                <th style="width: 9%;">Unterrichts-<br>stunden</th>
+                                <th style="width: 8%;">Zeit-<br>stunden (SPF)</th>
+                                <th style="width: 9%;">am</th>
+                                <th style="width: 9%;">in<br>Unterrichts-<br>stunden</th>
+                                <th style="width: 8%;">in Zeit-<br>stunden (SPF)</th>
+                                <th style="width: 9%;">Unterrichts-<br>stunden</th>
+                                <th style="width: 9%;">Zeit-<br>stunden (SPF)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bodyRowsHtml}
+                            <tr>
+                                <td colspan="8" style="border: none !important;"></td>
+                                <td style="font-weight: 700;">Gesamt:</td>
+                                <td class="print-num" style="font-weight: 700;">${a2Data.totalFinU}</td>
+                                <td class="print-num" style="font-weight: 700;">${a2Data.totalFinSpfStr ? escapeHtml(a2Data.totalFinSpfStr) : '&nbsp;'}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-bottom: 10px;">
+                        <div style="margin-bottom: 4px;">Prognoseentscheidung:</div>
+                        <div style="margin-bottom: 5px; font-size: 8.5pt;">Die finanziell abzugeltende Mehrarbeit wird aus zwingenden dienstlichen Gründen nicht vorrangig durch Dienstbefreiung abgegolten werden können, weil</div>
+                        <div style="margin-bottom: 6px; font-size: 8.5pt; display: flex; align-items: flex-start; gap: 6px;">
+                            <span>${progFull ? '&#9745;' : '&#9744;'}</span>
+                            <span>die Lehrkraft derzeit in Höhe der von ihr zu leistenden Pflichtstunden vollständig verplant ist und derzeit kein Ausfall der geplanten Pflichtstunden zu erwarten ist.</span>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 6px;">
+                            <span>${hasCustomReason ? '&#9745;' : '&#9744;'}</span>
+                            <div style="border: 0.75pt solid #000; flex-grow: 1; min-height: 28px; padding: 3px 6px; font-size: 8.5pt;">${hasCustomReason ? escapeHtml(customReason) : '&nbsp;'}</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 10px; margin-bottom: 10px; font-size: 8.5pt; line-height: 1.35;">
+                        <div>An das ${escapeHtml(cfg.schoolAuthorityName || DEFAULT_SCHOOL_CONFIG.schoolAuthorityName)}</div>
+                        <div>${escapeHtml(cfg.schoolAuthorityDept || DEFAULT_SCHOOL_CONFIG.schoolAuthorityDept)}</div>
+                        <div>${escapeHtml(cfg.schoolAuthorityAddress || DEFAULT_SCHOOL_CONFIG.schoolAuthorityAddress)}</div>
+                    </div>
+
+                    <div style="text-align: justify; margin-bottom: 14px; font-size: 8.5pt; line-height: 1.35;">
+                        Es werden/sind <span style="display: inline-block; min-width: 36px; text-align: center; border-bottom: 0.75pt solid #000; font-weight: 700;">${a2Data.totalFinU}</span> Mehrarbeitsstunden nicht durch Dienstbefreiung ausgeglichen. Einer Dienstbefreiung stehen/standen zwingende dienstliche Gründe entgegen. Für die/den Beschäftigte/n wird beantragt, für die vorgenannten Mehrarbeitsstunden eine Mehrarbeitsvergütung festzusetzen und auszuzahlen.
+                    </div>
+
+                    <div style="margin-bottom: 16px; font-size: 9pt;">
+                        <span style="display: inline-block; min-width: 110px; border-bottom: 0.75pt solid #000;">${place}</span>, den
+                        <span style="display: inline-block; min-width: 100px; border-bottom: 0.75pt solid #000; text-align: center;">${escapeHtml(issueDateDe)}</span>
+                    </div>
+
+                    <div style="padding-top: ${showSig ? '0px' : '12px'};">
+                        ${sigImageHtml}
+                        _____________________________________<br>
+                        <span style="font-size: 8.5pt;">Unterschrift der Schulleiterin/des Schulleiters${principal ? ` (${escapeHtml(principal)})` : ''}</span>
+                    </div>
+
+                    <div style="margin-top: 12px; font-size: 7.5pt;">
+                        <sup>1</sup> Zutreffendes bitte ankreuzen
+                    </div>
+                </div>
+            `;
+        }
+
+        function printMehrarbeitAnlage2(tIds) {
+            if (!maSelectedMonth) maSelectedMonth = appData.currentMonth || 8;
+            const items = getMehrarbeitTeachersForMonth(maSelectedMonth, appData.schoolYear);
+            const targetItems = Array.isArray(tIds) && tIds.length > 0
+                ? items.filter(it => tIds.includes(it.teacher.id))
+                : items;
+
+            if (targetItems.length === 0) {
+                showToast("Keine V-Stunden für Anlage 2 im ausgewählten Monat vorhanden.", "alert-triangle");
+                return;
+            }
+
+            const cfg = getSchoolConfig();
+            if (maIssueDateAuto) maIssueDateIso = getTodayIsoLocal();
+            const issueDateDe = formatIsoDateToDe(maIssueDateIso);
+            const includeSig = maPrintWithSignature && !!cfg.principalSignatureDataUrl;
+            const html = targetItems.map(item => buildAnlage2SheetHtml(item, cfg, issueDateDe, maSelectedMonth, appData.schoolYear, { includeSignature: includeSig })).join('');
+
+            const yd = getYearData(appData.schoolYear);
+            if (!yd.mehrarbeitWorkflow) yd.mehrarbeitWorkflow = {};
+            const todayIso = getTodayIsoLocal();
+            targetItems.forEach(item => {
+                const key = `${maSelectedMonth}_${item.teacher.id}`;
+                const cur = yd.mehrarbeitWorkflow[key] || {};
+                yd.mehrarbeitWorkflow[key] = { ...cur, a2PrintedAt: todayIso };
+            });
+            saveToLocal();
+            renderMehrarbeitSubView();
+
+            document.getElementById('view-print').innerHTML = html;
+            window.print();
+        }
+
+        function printMehrarbeitAnlage2Batch() {
+            if (!maSelectedMonth) maSelectedMonth = appData.currentMonth || 8;
+            const items = getMehrarbeitTeachersForMonth(maSelectedMonth, appData.schoolYear);
+            if (items.length === 0) {
+                showToast("Keine Lehrkräfte mit V-Stunden im ausgewählten Monat gefunden.", "alert-triangle");
+                return;
+            }
+            printMehrarbeitAnlage2(items.map(i => i.teacher.id));
         }
 
         function updateAzvHours() {
